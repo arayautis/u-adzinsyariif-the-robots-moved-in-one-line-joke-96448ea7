@@ -6,8 +6,10 @@
 # and it must stay one tight single line. This program validates the
 # line at runtime and fails loudly instead of writing a bad entry:
 # an empty line says nothing, anything over 240 characters is no
-# longer one tight line, and a line break would break the single
-# line the judge compares.
+# longer one tight line, a line break would break the single
+# line the judge compares, double spaces would loosen the wording,
+# and a joke without terminal punctuation would leave the laugh
+# hanging instead of landing.
 #
 # The joke follows the winning shape: a concrete person (Frank, 57)
 # and a specific everyday gadget (the robot vacuum), then two
@@ -44,6 +46,14 @@ def validate_entry(text):
     if "\n" in text or "\r" in text:
         raise ValueError(
             "Entry must stay one tight single line (no line breaks)."
+        )
+    if "  " in text:
+        raise ValueError(
+            "Entry must not contain double spaces (tight wording only)."
+        )
+    if text[-1] not in ".!?":
+        raise ValueError(
+            "Entry must end with terminal punctuation so the laugh lands."
         )
 
 
